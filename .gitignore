@@ -49,3 +49,13 @@ htmlcov/
 
 # tiktoken 词表缓存，运行后自动生成
 data-gym-cache/
+
+# 测试环境产物：独立 Chroma 目录、上传目录
+vector_db_test/
+memory_db_test/
+src/backend/data/uploads_test/
+src/backend/data/ci-*/
+
+# pytest 临时目录（受限环境会把 tmp 落到工作目录）
+pytest-*/
+.pytest_cache/
