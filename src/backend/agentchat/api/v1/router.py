@@ -18,6 +18,7 @@ from agentchat.api.v1 import (
     register_mcp_completion,
     register_task,
     tool,
+    tool_guard,
     upload,
     usage_stats,
     user,
@@ -49,3 +50,4 @@ api_v1_router.include_router(agent_skill.router)
 api_v1_router.include_router(register_task.router)
 api_v1_router.include_router(register_mcp.router)
 api_v1_router.include_router(register_mcp_completion.router)
+api_v1_router.include_router(tool_guard.router)
