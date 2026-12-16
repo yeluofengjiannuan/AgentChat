@@ -1,0 +1,50 @@
+# 集成测试配置示例：复制为 config.local.test.yaml（已 gitignore）后填写自己的值。
+# 启动：AGENTCHAT_CONFIG=agentchat/config.local.test.yaml python -m uvicorn agentchat.main:app --port 7861
+simple_mode: true
+
+server:
+  host: "127.0.0.1"
+  port: 7861
+
+# 测试库：独立 MySQL（3307 端口）
+database:
+  url: "mysql+pymysql://root:test-root-pass@127.0.0.1:3307/agentchat_test"
+
+# 测试 Redis（6380 端口）
+redis:
+  endpoint: "redis://:123456@127.0.0.1:6380/0"
+
+multi_models:
+  chat_model:
+    api_key: "<chat-api-key>"
+    base_url: "https://api.deepseek.com"
+    model_name: "deepseek-flash"
+  embedding:
+    api_key: "<embedding-api-key>"
+    base_url: "https://api.siliconflow.cn/v1"
+    model_name: "BAAI/bge-m3"
+  rerank:
+    api_key: "<rerank-api-key>"
+    base_url: "https://api.siliconflow.cn/v1/rerank"
+    model_name: "BAAI/bge-reranker-v2-m3"
+
+storage:
+  mode: "local"
+  local:
+    path: "data/uploads_test"
+
+rag:
+  enable_elasticsearch: true
+  enable_ik_analyzer: true
+  enable_rerank: true
+  retrival:
+    top_k: 5
+    min_score: 0.1
+  split:
+    chunk_size: 500
+    overlap_size: 100
+  elasticsearch:
+    hosts: "http://127.0.0.1:9200"
+  vector_db:
+    mode: "chroma"
+    path: "vector_db_test"
