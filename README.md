@@ -252,6 +252,7 @@ node --test tests/mars-task.test.cjs
 - [会话 Token 统计](docs/conversation-token-usage.md)
 - [日志格式与追踪](docs/logging.md)
 - [测试说明](src/backend/tests/README.md)
+- [二次开发说明：RAG 检索优化与 MCP 工具编排](docs/secondary-development.md)
 - [更新日志](docs/CHANGELOG.md)
 
 ## 许可证与支持
